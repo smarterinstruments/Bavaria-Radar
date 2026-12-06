@@ -1,0 +1,67 @@
+{
+ "h": {
+  "cs": "Stopa Chips Act a IPCEI v Bavorsku",
+  "en": "Chips Act & IPCEI footprint in Bavaria",
+  "de": "Chips-Act- und IPCEI-Fußabdruck in Bayern"
+ },
+ "note": {
+  "cs": "Veřejné zdroje: aCCCess, CORDIS (právní sídla účastníků), EuroCDP, seznamy BMWK/BMWE, ESRA, Silicon Europe. Pilotní linka se počítá, má-li pojmenované pracoviště v regionu; Kompetenční centrum je národní (G3C).",
+  "en": "Public sources: aCCCess, CORDIS (legal seats of participants), EuroCDP, BMWK/BMWE lists, ESRA, Silicon Europe. A pilot line counts with a named site in the region; the competence centre is national (G3C).",
+  "de": "Öffentliche Quellen: aCCCess, CORDIS (Rechtssitze der Teilnehmer), EuroCDP, BMWK/BMWE-Listen, ESRA, Silicon Europe. Eine Pilotlinie zählt mit einem benannten Standort in der Region; das Kompetenzzentrum ist national (G3C)."
+ },
+ "foak": 0,
+ "foakNote": "",
+ "ccc": {
+  "n": "G3C – German Chips Competence Centre (national)",
+  "host": "FMD – Research Fab Microelectronics Germany (Bavarian members: Fraunhofer EMFT München, IIS Erlangen)",
+  "u": "https://acccess.eu/network",
+  "count": 1
+ },
+ "pl": [
+  {
+   "n": "CHAMP-ION",
+   "sites": "Infineon Technologies AG, neQxt",
+   "u": "https://cordis.europa.eu/project/id/101288915"
+  },
+  {
+   "n": "SUPREME",
+   "sites": "Bayerische Akademie der Wissenschaften (WMI), Infineon Technologies AG, Peak Quantum",
+   "u": "https://cordis.europa.eu/project/id/101286304"
+  },
+  {
+   "n": "SPINS",
+   "sites": "Siltronic, Universität Regensburg",
+   "u": "https://cordis.europa.eu/project/id/101288553"
+  },
+  {
+   "n": "P4Q",
+   "sites": "planqc",
+   "u": "https://cordis.europa.eu/project/id/101291189"
+  }
+ ],
+ "det": [
+  {
+   "n": "Fraunhofer DET",
+   "host": "Erlangen",
+   "u": "https://eurocdp.eu"
+  }
+ ],
+ "ipcei": {
+  "n": 9,
+  "prog": "IPCEI ME 2018 / ME-CT 2023 (BMWK list, 18 Sep 2023)",
+  "names": "ams OSRAM, Applied Materials, Bosch Design Center, Bosch Sensortec, Infineon, NXP Munich, Rohde & Schwarz, Semikron Danfoss, Wacker Chemie",
+  "u": "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2023/09/20230918-mikroelektronik-bmwk-pressepapier.html",
+  "ast": 10,
+  "astNote": "IPCEI AST: 10 organisations of the radar on the BMWE list of participating German companies (30 Jun 2026, earmarked)",
+  "astU": "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Artikel/Industrie/mikroelektronik.html"
+ },
+ "esra": {
+  "n": 1,
+  "regions": "Bavaria – member region",
+  "u": "https://www.esra-org.eu/"
+ },
+ "sea": {
+  "t": "Bavarian Chips Alliance (member)",
+  "u": "https://www.silicon-europe.eu/"
+ }
+}

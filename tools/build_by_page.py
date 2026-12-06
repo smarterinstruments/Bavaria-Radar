@@ -5,6 +5,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import news_rewords; news_rewords.check(d['news'], 'build'); news_rewords.check(d['events'], 'build events')  # radars never name persons
 from geo_block import GEO_CSS, GEO_HTML, GEO_JS   # geographic map at the top of the Overview (data/geo.json from the radar-builder's gen_geo.mjs)
 if os.path.exists('data/geo.json'): d['geo']=json.load(open('data/geo.json',encoding='utf-8'))
+# ---- v2 data (global/tools/rollout_region.py copies them into data/): gap, facilities, money, what-if, diff, Chips Act footprint ----
+for _k, _f in (('gap', 'gap.json'), ('facilities', 'facilities.json'), ('money', 'money.json'), ('whatif', 'whatif.json'), ('diff', 'diff.json')):
+    if os.path.exists('data/' + _f): d[_k] = json.load(open('data/' + _f, encoding='utf-8'))
+if os.path.exists('data/chipsact.json'): d['meta']['chipsactBlock'] = json.load(open('data/chipsact.json', encoding='utf-8'))   # page block (meta.chipsact stays the flat summary read by the hub)
+# ---- lede as in the country radars: first sentence + Google Maps/Earth sentence; the methodological rest behind the "i" (meta.ledeNote) ----
+import re as _re
+_GS = {"cs": "Odkazy Google Maps a Google Earth vedou na sídlo každé organizace.", "en": "Google Maps and Google Earth links lead to each organisation's site.", "de": "Google-Maps- und Google-Earth-Links führen zum Sitz jeder Organisation."}
+if not d['meta'].get('ledeNote'):
+    _note = {}
+    for _l, _t in list(d['meta']['lede'].items()):
+        _m = _re.match(r'(.+?[.!?])\s+(.*)$', _t, _re.S)
+        if _m: d['meta']['lede'][_l] = _m.group(1) + ' ' + _GS.get(_l, _GS['en']); _note[_l] = _m.group(2)
+    d['meta']['ledeNote'] = _note
 L=open('tools/template.html',encoding='utf-8').read().split('\n')
 def idx(prefix,start=0):
     for i in range(start,len(L)):
@@ -411,16 +424,18 @@ OLD_LEDE='  <p class="lede" id="lede"></p>'
 assert T.count(OLD_LEDE)==1
 T=T.replace(OLD_LEDE, GEO_HTML+OLD_LEDE,1)   # map first, right under the page title (same as the country radars)
 T=T.replace("</style>",GEO_CSS+"</style>",1)
-T=T.replace("function renderAll() {",GEO_JS+"function renderAll() {",1)
+import v2_blocks
+T=T.replace("function renderAll() {",v2_blocks.regionalize(GEO_JS)+"function renderAll() {",1)   # "in the country" -> "in the region"
 assert T.count("renderAbout(); renderMap(); }")==1
 T=T.replace("renderAbout(); renderMap(); }","renderAbout(); renderMap(); renderGeo(); }",1)
 assert T.count(OLD_RUN)==1
 T=T.replace(OLD_RUN,"""    document.querySelectorAll('#geoSvg g.cty').forEach(g => { if (!words.length){ g.classList.remove('qdim'); return; } const c = (typeof GCL !== 'undefined' && GCL[+g.dataset.i]) || {ids: []}; const hit = c.ids.some(id => { const m = memById[id]; const n = m && last[m.id]; const txt = norm(m ? [m.n, m.short, m.city, m.code, m.cs, m.en, m.de, n && n.cs, n && n.en, n && n.de].filter(Boolean).join(' ') : ''); return words.every(w => txt.includes(w)); }); g.classList.toggle('qdim', !hit); });
 """+OLD_RUN,1)
 assert 'renderGeo(); }' in T and 'id="geo"' in T
-# ---- phones: the title wraps (the template keeps it on one line, which widened the page beyond the viewport) ----
-T=T.replace("</style>","@media(max-width:700px){#h1t{white-space:normal!important}.eyebrow{flex-wrap:wrap;letter-spacing:.12em}}\n</style>",1)
 assert 'renderMap();' in T and 'id="p-map"' in T and "'map','news'" in T
+# ---- v2 blocks shared with the country radars (tools/v2_blocks.py): Chips Act footprint, changes, capacities, programmes, gap, what-if, validation, chips, 'i' toggles, embed/brief boxes ----
+import v2_blocks
+T=v2_blocks.inject(T, (d.get('gap') or {}).get('ccn') or {}, 'https://smarterinstruments.github.io/Bavaria-Radar/map.html', regional=True, chip_anchor='${bcaChip(m)}')
 html=T.replace('/*__DATA__*/',body)
 open('index.html','w',encoding='utf-8').write(html)
 print(len(html),'companies',len(d['members']),'news',len(d['news']),'events',len(d['events']))
