@@ -2,6 +2,7 @@ import json, re
 d=json.load(open('data/radar_by.json'))
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import news_rewords; news_rewords.check(d['news'], 'build'); news_rewords.check(d['events'], 'build events')  # radars never name persons
 from geo_block import GEO_CSS, GEO_HTML, GEO_JS   # geographic map at the top of the Overview (data/geo.json from the radar-builder's gen_geo.mjs)
 if os.path.exists('data/geo.json'): d['geo']=json.load(open('data/geo.json',encoding='utf-8'))
 L=open('tools/template.html',encoding='utf-8').read().split('\n')

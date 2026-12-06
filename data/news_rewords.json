@@ -1,0 +1,285 @@
+{
+ "_note": "Radars and briefs never name persons: substring replacements (person → function/role) applied to the cs/en/de texts of news items in make_country.py and in the Saxony/Bavaria page builders; the 'names' list is asserted absent afterwards. Items are kept, only the name is replaced by the role.",
+ "subs": [
+  [
+   "pro dr. Crystal Senko",
+   "pro vedoucí vědkyni institutu"
+  ],
+  [
+   "(Remi El-Ouazzane als CTO)",
+   "(neuer CTO)"
+  ],
+  [
+   "Officially appointed Lin Zhidong as General Manager leading",
+   "Officially appointed a new General Manager leading"
+  ],
+  [
+   "(prof. Bastian Rapp a prof. Jürgen Rühe z IMTEK)",
+   "(dva profesoři IMTEK)"
+  ],
+  [
+   "vystoupení prof. Erica Saxe z KIT",
+   "vystoupení profesora KIT"
+  ],
+  [
+   "(nový CFO Christian Mäder)",
+   "(nový CFO)"
+  ],
+  [
+   "zakladatele Petera Lodahla do role CEO",
+   "zakladatele do role CEO"
+  ],
+  [
+   "nového CEO Thomase Haalse Løndorfa",
+   "nového CEO"
+  ],
+  [
+   "jmenování Alexandru Romanescua VP Process Engineering",
+   "jmenování nového VP Process Engineering"
+  ],
+  [
+   "appointment of Alexandru Romanescu as VP Process Engineering",
+   "appointment of a new VP Process Engineering"
+  ],
+  [
+   "jmenování Remiho El-Ouazzaneho novým CTO skupiny",
+   "jmenování nového CTO skupiny"
+  ],
+  [
+   "appointment of Remi El-Ouazzane as the group's new CTO",
+   "appointment of the group's new CTO"
+  ],
+  [
+   "jmenování Remiho El-Ouazzaneho novým CTO",
+   "jmenování nového CTO"
+  ],
+  [
+   "velšského prvního ministra Rhuna ap Iorwertha",
+   "velšského prvního ministra"
+  ],
+  [
+   "angekündigt von CEO Jensen Huang in London",
+   "angekündigt vom CEO von NVIDIA in London"
+  ],
+  [
+   "šéfa fotoniky prof. Paula Townsenda",
+   "šéfa fotoniky"
+  ],
+  [
+   "vystoupení Dr. Eamonna Haweho na",
+   "vystoupení zástupce firmy na"
+  ],
+  [
+   "jmenování Andrewa Flynna novým COO",
+   "jmenování nového COO"
+  ],
+  [
+   "Minister Peter Burke formally established",
+   "The Minister for Enterprise formally established"
+  ],
+  [
+   "Union Minister Ashwini Vaishnaw launched",
+   "The Union Minister for Electronics and IT launched"
+  ],
+  [
+   "potvrzení Laurenta Favreho ve funkci CEO",
+   "potvrzení CEO ve funkci"
+  ],
+  [
+   "jmenování Marca Cristoforettiho ředitelem nového",
+   "jmenování ředitele nového"
+  ],
+  [
+   "CEO Fabrizio Del Maffeo potvrdil",
+   "CEO potvrdil"
+  ],
+  [
+   "EVP výroby Thomas Morgenstern vystoupil",
+   "EVP výroby vystoupil"
+  ],
+  [
+   "udělení čestného doktorátu Martinu van den Brinkovi (ASML)",
+   "udělení čestného doktorátu technologickému lídrovi ASML"
+  ],
+  [
+   "an honorary doctorate for Martin van den Brink (ASML)",
+   "the honorary doctorate of an ASML technology leader"
+  ],
+  [
+   "prozatímního CEO Stefana Tilgera",
+   "prozatímního CEO"
+  ],
+  [
+   "interim CEO Stefan Tilger spoke",
+   "the interim CEO spoke"
+  ],
+  [
+   "Ministr NSTC Wu Cheng-wen na",
+   "Ministr NSTC na"
+  ],
+  [
+   "Pod vedením CEO Lip-Bu Tana vzrostla",
+   "Pod vedením nového CEO vzrostla"
+  ],
+  [
+   "Under CEO Lip-Bu Tan the",
+   "Under the new CEO the"
+  ],
+  [
+   "CEO Bob Bruggeworth vstoupil",
+   "CEO Qorvo vstoupil"
+  ],
+  [
+   "CEO Bob Bruggeworth joined",
+   "Qorvo's CEO joined"
+  ],
+  [
+   "Vystoupení CEO CoAsia Vietnam Nguyen Thanh Yena na",
+   "Vystoupení CEO CoAsia Vietnam na"
+  ],
+  [
+   "(ředitel Le Hai Anh)",
+   "(ředitel)"
+  ],
+  [
+   "(Silicon Saxony, Frank Bösenberg)",
+   "(Silicon Saxony)"
+  ],
+  [
+   "pod vedením prof. Christopha Brabce (i-MEET / FAU, oznámeno 12. 11.)",
+   "pod vedením profesora z i-MEET / FAU (oznámeno 12. 11.)"
+  ],
+  [
+   "led by Prof. Christoph Brabec (i-MEET / FAU, announced 12 Nov)",
+   "led by a professor of i-MEET / FAU (announced 12 Nov)"
+  ],
+  [
+   "unter Leitung von Prof. Christoph Brabec (i-MEET / FAU, bekannt gegeben am 12. 11.)",
+   "unter Leitung eines Professors von i-MEET / FAU (bekannt gegeben am 12. 11.)"
+  ],
+  [
+   "CEO Masato Goto vystoupil",
+   "CEO vystoupil"
+  ],
+  [
+   "CEO Masato Goto spoke",
+   "the CEO spoke"
+  ],
+  [
+   "CEO Masato Goto sprach",
+   "der CEO sprach"
+  ],
+  [
+   "přednáška Dr. Elke Meißner v",
+   "přednáška vedoucí vědecké pracovnice v"
+  ],
+  [
+   "talk by Dr Elke Meißner in",
+   "talk by a senior scientist in"
+  ],
+  [
+   "Vortrag von Dr. Elke Meißner im",
+   "Vortrag einer leitenden Wissenschaftlerin im"
+  ],
+  [
+   "dialog CEO Jensena Huanga",
+   "dialog CEO NVIDIA"
+  ],
+  [
+   "dialogue by CEO Jensen Huang",
+   "dialogue by NVIDIA's CEO"
+  ],
+  [
+   "Dialog von CEO Jensen Huang",
+   "Dialog des NVIDIA-CEO"
+  ],
+  [
+   "o CEO Armu Reneho Haase",
+   "o CEO Armu"
+  ],
+  [
+   "in Arm CEO Rene Haas",
+   "in Arm's CEO"
+  ],
+  [
+   "an Arm-CEO Rene Haas",
+   "am Arm-CEO"
+  ],
+  [
+   "převzal zakladatel Dr. Wilhelm Kaenders novou roli a novým CTO a mluvčím představenstva se stal Dr. Frank Lison",
+   "převzal zakladatel novou roli a nastoupil nový CTO a mluvčí představenstva"
+  ],
+  [
+   "founder Dr Wilhelm Kaenders took on a new role and Dr Frank Lison became the new CTO and board spokesman",
+   "the founder took on a new role and a new CTO and board spokesman took office"
+  ],
+  [
+   "übernahm Gründer Dr. Wilhelm Kaenders eine neue Rolle; neuer CTO und Vorstandssprecher wurde Dr. Frank Lison",
+   "übernahm der Gründer eine neue Rolle; ein neuer CTO und Vorstandssprecher trat an"
+  ],
+  [
+   "šéf globálních služeb Marc Osswald",
+   "šéf globálních služeb"
+  ],
+  [
+   "head of global services Marc Osswald",
+   "the head of global services"
+  ],
+  [
+   "der Leiter Global Services Marc Osswald",
+   "der Leiter Global Services"
+  ],
+  [
+   "(wöchentlich, Moderation Julia Nitzschner, Experte Frank Bösenberg)",
+   "(wöchentlich)"
+  ]
+ ],
+ "names": [
+  "Senko",
+  "El-Ouazzane",
+  "Zhidong",
+  "Bastian Rapp",
+  "Rühe",
+  "Erica Saxe",
+  "Mäder",
+  "Lodahl",
+  "Løndorf",
+  "Romanescu",
+  "ap Iorwerth",
+  "Jensen Huang",
+  "Jensena Huanga",
+  "Townsend",
+  "Hawe",
+  "Flynn",
+  "Peter Burke",
+  "Vaishnaw",
+  "Favre",
+  "Cristoforetti",
+  "Del Maffeo",
+  "Morgenstern",
+  "van den Brink",
+  "Tilger",
+  "Cheng-wen",
+  "Lip-Bu",
+  "Bruggeworth",
+  "Thanh Yen",
+  "Le Hai Anh",
+  "Bösenberg",
+  "Brabec",
+  "Masato Goto",
+  "Meißner",
+  "Rene Haas",
+  "Reneho Haase",
+  "Kaenders",
+  "Lison",
+  "Osswald",
+  "Brabce",
+  "Nitzschner",
+  "Kaendersem",
+  "Gotem",
+  "Osswalda",
+  "Haasem",
+  "Lisonem",
+  "Meißnerové"
+ ]
+}
