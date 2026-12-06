@@ -417,6 +417,8 @@ assert T.count(OLD_RUN)==1
 T=T.replace(OLD_RUN,"""    document.querySelectorAll('#geoSvg g.cty').forEach(g => { if (!words.length){ g.classList.remove('qdim'); return; } const c = (typeof GCL !== 'undefined' && GCL[+g.dataset.i]) || {ids: []}; const hit = c.ids.some(id => { const m = memById[id]; const n = m && last[m.id]; const txt = norm(m ? [m.n, m.short, m.city, m.code, m.cs, m.en, m.de, n && n.cs, n && n.en, n && n.de].filter(Boolean).join(' ') : ''); return words.every(w => txt.includes(w)); }); g.classList.toggle('qdim', !hit); });
 """+OLD_RUN,1)
 assert 'renderGeo(); }' in T and 'id="geo"' in T
+# ---- phones: the title wraps (the template keeps it on one line, which widened the page beyond the viewport) ----
+T=T.replace("</style>","@media(max-width:700px){#h1t{white-space:normal!important}.eyebrow{flex-wrap:wrap;letter-spacing:.12em}}\n</style>",1)
 assert 'renderMap();' in T and 'id="p-map"' in T and "'map','news'" in T
 html=T.replace('/*__DATA__*/',body)
 open('index.html','w',encoding='utf-8').write(html)
