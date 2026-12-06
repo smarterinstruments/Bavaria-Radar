@@ -1,5 +1,9 @@
 import json, re
 d=json.load(open('data/radar_by.json'))
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from geo_block import GEO_CSS, GEO_HTML, GEO_JS   # geographic map at the top of the Overview (data/geo.json from the radar-builder's gen_geo.mjs)
+if os.path.exists('data/geo.json'): d['geo']=json.load(open('data/geo.json',encoding='utf-8'))
 L=open('tools/template.html',encoding='utf-8').read().split('\n')
 def idx(prefix,start=0):
     for i in range(start,len(L)):
@@ -399,6 +403,18 @@ ZONE_JS=r"""  const tip = $('tip'), box = $('radarSvg');
     svgEl.addEventListener('mouseleave', () => { zone.textContent = ''; });
   })();"""
 T=T.replace(OLD_TIP,ZONE_JS,1)
+# --- geographic map block at the top of the Overview (organisations per city, Chips Act layers, critical nodes) ---
+OLD_STATS='    <div class="stats" id="stats"></div>'
+assert T.count(OLD_STATS)==1
+T=T.replace(OLD_STATS, GEO_HTML+OLD_STATS,1)
+T=T.replace("</style>",GEO_CSS+"</style>",1)
+T=T.replace("function renderAll() {",GEO_JS+"function renderAll() {",1)
+assert T.count("renderAbout(); renderMap(); }")==1
+T=T.replace("renderAbout(); renderMap(); }","renderAbout(); renderMap(); renderGeo(); }",1)
+assert T.count(OLD_RUN)==1
+T=T.replace(OLD_RUN,"""    document.querySelectorAll('#geoSvg g.cty').forEach(g => { if (!words.length){ g.classList.remove('qdim'); return; } const c = (typeof GCL !== 'undefined' && GCL[+g.dataset.i]) || {ids: []}; const hit = c.ids.some(id => { const m = memById[id]; const n = m && last[m.id]; const txt = norm(m ? [m.n, m.short, m.city, m.code, m.cs, m.en, m.de, n && n.cs, n && n.en, n && n.de].filter(Boolean).join(' ') : ''); return words.every(w => txt.includes(w)); }); g.classList.toggle('qdim', !hit); });
+"""+OLD_RUN,1)
+assert 'renderGeo(); }' in T and 'id="geo"' in T
 assert 'renderMap();' in T and 'id="p-map"' in T and "'map','news'" in T
 html=T.replace('/*__DATA__*/',body)
 open('index.html','w',encoding='utf-8').write(html)
