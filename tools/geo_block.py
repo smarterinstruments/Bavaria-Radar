@@ -7,7 +7,8 @@ GEO_CSS = """
 .geo{margin:6px 0 14px}
 .geo h2.geo-h{display:none}
 .geo-wrap{display:block}
-.geo-map{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.geo-map{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.geo-map svg#geoSvg{touch-action:none}
 .geo-map svg{display:block;width:100%;height:auto;aspect-ratio:var(--asp,2.2);max-height:560px;cursor:grab;background:var(--panel2)}
 @media (max-width:600px){.geo-map svg{aspect-ratio:auto;height:300px}}
 .geo-map svg.drag{cursor:grabbing}
@@ -270,13 +271,14 @@ function renderGeo(){ const el=$('geo'); if(!el) return; if(!GEO||!GEO.cities){ 
   map.querySelectorAll('.geo-ctl button').forEach(b=>b.onclick=()=>{ const z=b.dataset.z; if(z==='leg'){ const on=$('geoLegend').classList.toggle('on'); b.classList.toggle('on',on); return; } if(z==='reset') geoReset(); else geoZoomBy(z==='in'?1.6:1/1.6); });
   if(!map.dataset.bound){ map.dataset.bound='1'; const ptr=new Map(); let drag=null, pinch=null;
     const toMap=(cx,cy)=>{ const r=svg.getBoundingClientRect(); return [GZ.x+(cx-r.left)/r.width*GZ.w, GZ.y+(cy-r.top)/r.height*GZ.h]; };
-    map.addEventListener('wheel',ev=>{ if(ev.target.closest('.geo-side')||ev.target.closest('.geo-legend')) return; geoLoupeHide(); ev.preventDefault(); const [mx,my]=toMap(ev.clientX,ev.clientY); geoZoomBy(ev.deltaY<0?1.25:1/1.25,mx,my); },{passive:false});
-    map.addEventListener('pointerdown',ev=>{ if(ev.target.closest('button')||ev.target.closest('.tip')||ev.target.closest('.geo-side')||ev.target.closest('.geo-legend')||ev.target.closest('.geo-foci')||ev.target.closest('.geo-loupe')) return; ptr.set(ev.pointerId,[ev.clientX,ev.clientY]); map.setPointerCapture(ev.pointerId); if(ptr.size===1){ drag={x:ev.clientX,y:ev.clientY,z:{...GZ},moved:false,t:ev.target}; } else if(ptr.size===2){ const a=[...ptr.values()]; pinch={d:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),z:{...GZ},c:[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2]}; drag=null; } });
-    map.addEventListener('pointermove',ev=>{ if(!ptr.has(ev.pointerId)) return; ptr.set(ev.pointerId,[ev.clientX,ev.clientY]); const r=svg.getBoundingClientRect();
+    // zoom and pan are bound to the SVG only – the rows under the map (foci, taxonomy) and the page keep normal scrolling
+    svg.addEventListener('wheel',ev=>{ geoLoupeHide(); ev.preventDefault(); const [mx,my]=toMap(ev.clientX,ev.clientY); geoZoomBy(ev.deltaY<0?1.25:1/1.25,mx,my); },{passive:false});
+    svg.addEventListener('pointerdown',ev=>{ ptr.set(ev.pointerId,[ev.clientX,ev.clientY]); svg.setPointerCapture(ev.pointerId); if(ptr.size===1){ drag={x:ev.clientX,y:ev.clientY,z:{...GZ},moved:false,t:ev.target}; } else if(ptr.size===2){ const a=[...ptr.values()]; pinch={d:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),z:{...GZ},c:[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2]}; drag=null; } });
+    svg.addEventListener('pointermove',ev=>{ if(!ptr.has(ev.pointerId)) return; ptr.set(ev.pointerId,[ev.clientX,ev.clientY]); const r=svg.getBoundingClientRect();
       if(pinch&&ptr.size===2){ const a=[...ptr.values()]; const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]); const k=Math.min(4,Math.max(0.25,pinch.d/Math.max(1,d))); const [mx,my]=[pinch.z.x+(pinch.c[0]-r.left)/r.width*pinch.z.w, pinch.z.y+(pinch.c[1]-r.top)/r.height*pinch.z.h]; const nw=Math.min(GEO.W*1.4,Math.max(GEO.W*0.03,pinch.z.w*k)); const kk=nw/pinch.z.w; GZ={x:mx-(mx-pinch.z.x)*kk,y:my-(my-pinch.z.y)*kk,w:nw,h:pinch.z.h*kk}; geoApply(); return; }
       if(drag){ const dx=(ev.clientX-drag.x)/r.width*drag.z.w, dy=(ev.clientY-drag.y)/r.height*drag.z.h; if(Math.abs(ev.clientX-drag.x)+Math.abs(ev.clientY-drag.y)>3){ drag.moved=true; svg.classList.add('drag'); } GZ={x:drag.z.x-dx,y:drag.z.y-dy,w:drag.z.w,h:drag.z.h}; svg.setAttribute('viewBox',`${GZ.x.toFixed(1)} ${GZ.y.toFixed(1)} ${GZ.w.toFixed(1)} ${GZ.h.toFixed(1)}`); } });
     const up=ev=>{ ptr.delete(ev.pointerId); if(ptr.size<2) pinch=null; if(ptr.size===0){ if(drag&&drag.moved){ GFOCUS=null; geoFoci(); geoApply(); } else if(drag) geoTap(drag.t,ev); drag=null; svg.classList.remove('drag'); } };
-    map.addEventListener('pointerup',up); map.addEventListener('pointercancel',up); map.addEventListener('pointerleave',ev=>{ if(ptr.size===0&&!GPIN){ tip.style.display='none'; tip.classList.remove('pin'); } });
+    svg.addEventListener('pointerup',up); svg.addEventListener('pointercancel',up); svg.addEventListener('pointerleave',ev=>{ if(ptr.size===0&&!GPIN){ tip.style.display='none'; tip.classList.remove('pin'); } });
     let rt=null; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(GFOCUS===null) geoReset(); else geoApply(); },150); }); }
 }
 """
