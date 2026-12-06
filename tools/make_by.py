@@ -145,7 +145,7 @@ src=[["CNSC-Recherche in öffentlichen Quellen / rešerše CNSC (Unternehmensweb
 [BSRC['ipcei_karte']['name'],BSRC['ipcei_karte']['url']],
 [BSRC['ipcei_ast']['name']+" / IPCEI AST: účastníci dosud nezveřejněni, proto v radaru nezobrazeni",BSRC['ipcei_ast']['url']],
 ["CNSC-Taxonomie der Wertschöpfungskette v1.2","https://www.semicz.cz"]]
-import news_rewords; news_rewords.apply(N); news_rewords.check(N); news_rewords.apply(EV); news_rewords.check(EV, "events")  # persons -> functions (radars never name persons)
+import news_rewords; news_rewords.apply(N); news_rewords.check(N); news_rewords.apply(EV); news_rewords.check(EV, "events"); news_rewords.apply(members); news_rewords.check(members, "members")  # persons -> functions (radars never name persons)
 d={"meta":meta,"segments":SEG,"rings":pilot['rings'],"types":TYPES,"sourcesKinds":SRCK,"members":members,"centres":[],"news":N,"events":EV,"sources":src}
 json.dump(d,open('data/radar_by.json','w'),ensure_ascii=False)
 print('members',len(members),sorted(cnt.items(),key=lambda x:-x[1]),'news',len(N),'skipped',skipped,'events',len(EV))
