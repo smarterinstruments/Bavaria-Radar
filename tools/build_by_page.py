@@ -406,7 +406,9 @@ T=T.replace(OLD_TIP,ZONE_JS,1)
 # --- geographic map block at the top of the Overview (organisations per city, Chips Act layers, critical nodes) ---
 OLD_STATS='    <div class="stats" id="stats"></div>'
 assert T.count(OLD_STATS)==1
-T=T.replace(OLD_STATS, GEO_HTML+OLD_STATS,1)
+OLD_LEDE='  <p class="lede" id="lede"></p>'
+assert T.count(OLD_LEDE)==1
+T=T.replace(OLD_LEDE, GEO_HTML+OLD_LEDE,1)   # map first, right under the page title (same as the country radars)
 T=T.replace("</style>",GEO_CSS+"</style>",1)
 T=T.replace("function renderAll() {",GEO_JS+"function renderAll() {",1)
 assert T.count("renderAbout(); renderMap(); }")==1
