@@ -98,8 +98,8 @@ GEO_HTML = """    <div class="geo" id="geo">
           <div class="tip" id="geoTip"></div>
           <div class="geo-loupe" id="geoLoupe"></div>
           <div class="geo-foci" id="geoFoci"></div>
-          <div class="geo-tax" id="geoTax"></div>
           <div class="geo-tax geo-fac" id="geoFac"></div>
+          <div class="geo-tax" id="geoTax"></div>
         </div>
       </div>
       <div class="geo-jump" id="geoJump"></div>
