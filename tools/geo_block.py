@@ -267,7 +267,7 @@ function geoJump(){ const el=$('geoJump'); if(!el) return; const t=GEOT[LANG]||G
   const txt=id=>{ const e=$(id); return e&&e.textContent.trim(); };
   if($('stats')) items.push(['#stats',t.kpi]); if(txt('radarH')) items.push(['#radarH',txt('radarH')]); if(txt('topH')) items.push(['#topH',txt('topH')]);
   const ca=$('cafoot')&&$('cafoot').querySelector('h2'); if(ca) items.push(['#cafoot',ca.textContent.trim()]);
-  ['diffH','capH','moneyH','gapH','whatifH','valH'].forEach(id=>{ const e=$(id); if(e&&e.textContent.trim()&&e.closest('div')&&e.closest('div').style.display!=='none') items.push(['#'+id,e.textContent.trim()]); });
+  ['diffH','capH','moneyH','gapH','whatifH'].forEach(id=>{ const e=$(id); if(e&&e.textContent.trim()&&e.closest('div')&&e.closest('div').style.display!=='none') items.push(['#'+id,e.textContent.trim()]); });
   el.innerHTML=`<span>${esc(t.jump)}</span>`+items.map(([h,l])=>`<button type="button" data-j="${esc(h)}">${esc(l)}</button>`).join('');
   el.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{ const j=b.dataset.j; if(j.startsWith('tab:')){ showTab(j.slice(4)); window.scrollTo({top:0,behavior:'smooth'}); return; } showTab('overview'); const e=document.querySelector(j); if(!e) return; const go=()=>{ const y=e.getBoundingClientRect().top+window.scrollY-8; const de=document.documentElement, sb=de.style.scrollBehavior; de.style.scrollBehavior='auto'; window.scrollTo({top:y,behavior:'instant'}); de.style.scrollBehavior=sb; }; go(); requestAnimationFrame(()=>requestAnimationFrame(go)); setTimeout(go,300); }); }   // instant jump (a smooth scroll over a long page is cancelled by any touch and stops short); re-aimed after the tab re-render
 let GLT=null;
